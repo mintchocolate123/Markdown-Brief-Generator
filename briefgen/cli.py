@@ -52,7 +52,7 @@ def _convert(args: argparse.Namespace) -> int:
             continue
         backup = library.backup_path(path)
         backup.write_bytes(path.read_bytes())
-        path.write_text(text, encoding='utf-8', newline='\n')
+        library.write_text(path, text)
         print(f'[OK] 已轉換 {path.name}，原本的檔案留在 {backup.name}')
     return 0
 

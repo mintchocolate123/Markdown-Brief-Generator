@@ -129,6 +129,12 @@ def free_path(path: Path) -> Path:
     return candidate
 
 
+def write_text(path: Path, text: str, newline: str = '\n') -> None:
+    """用指定的換行寫檔；Path.write_text 的 newline 要 Python 3.10 才有"""
+    with path.open('w', encoding='utf-8', newline=newline) as file:
+        file.write(text)
+
+
 def backup_path(md: Path) -> Path:
     return free_path(md.with_name(f'{md.stem}{BACKUP_MARK}{md.suffix}'))
 

@@ -124,7 +124,7 @@ def api_save(data: Dict) -> Dict:
     newline = '\r\n' if path.is_file() and b'\r\n' in path.read_bytes() else '\n'
     temp = path.with_name(f'.{path.name}.tmp')
     try:
-        temp.write_text(str(data.get('text') or ''), encoding='utf-8', newline=newline)
+        library.write_text(temp, str(data.get('text') or ''), newline)
         os.replace(temp, path)
     finally:
         temp.unlink(missing_ok=True)
@@ -141,7 +141,7 @@ def api_new(data: Dict) -> Dict:
     path = folder / f'{name}.md'
     if path.exists():
         raise ApiError(f'已經有一份叫「{name}」的簡報')
-    path.write_text(NEW_DECK.format(name=name, theme=data.get('theme') or 'night'), encoding='utf-8', newline='\n')
+    library.write_text(path, NEW_DECK.format(name=name, theme=data.get('theme') or 'night'))
     return api_open({'path': str(path)})
 
 
