@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="briefgen">
+<title>{{title}}</title>
+<style>
+{{styles}}
+</style>
+</head>
+<body>
+<main class="deck stepping" id="deck" {{deck_attrs}}>
+{{slides}}
+</main>
+<div class="bar" id="bar"></div>
+<nav class="controls" id="controls" aria-label="播放控制">
+  <button data-do="prev" title="上一步（←）">‹</button>
+  <span id="count"></span>
+  <button data-do="next" title="下一步（→）">›</button>
+  <i></i>
+  <button data-do="overview" title="總覽（O）">總覽</button>
+  <button data-do="presenter" title="講者模式（P）">講者</button>
+  <button data-do="pen" title="畫筆（D）">畫筆</button>
+  <button data-do="laser" title="雷射筆（L）">雷射</button>
+  <button data-do="themes" title="換風格（T）">風格</button>
+  <button data-do="fullscreen" title="全螢幕（F）">全螢幕</button>
+  <button data-do="help" title="快速鍵（?）">?</button>
+</nav>
+<div class="panel" id="panel" hidden></div>
+<div class="laser" id="laser" hidden></div>
+<div class="black" id="black" hidden></div>
+<div class="zoombox" id="zoombox" hidden></div>
+<script type="application/json" id="data">{{data}}</script>
+<script>
+{{script}}
+</script>
+</body>
+</html>

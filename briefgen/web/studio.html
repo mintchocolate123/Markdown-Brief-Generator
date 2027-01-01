@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>簡報</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2343271b'/%3E%3Crect x='6' y='8' width='20' height='13' rx='2' fill='%23a5e8cd'/%3E%3Cpath d='M16 21v5M11 27h10' stroke='%23a5e8cd' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="slides.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+
+<div class="s-home" id="home" hidden>
+  <header class="s-hometop">
+    <div>
+      <h1 class="s-h1">我的簡報</h1>
+      <p class="s-where"><span id="folder"></span> <button class="s-link" id="change-folder">換資料夾</button></p>
+    </div>
+    <div class="s-row">
+      <button class="s-btn" id="open-file">開啟檔案…</button>
+      <button class="s-btn s-primary" id="new-deck">新增簡報</button>
+    </div>
+  </header>
+  <div class="s-decks" id="decks"></div>
+</div>
+
+<div class="s-app" id="app" hidden>
+  <header class="s-top">
+    <button class="s-btn s-quiet" id="go-home" title="回到我的簡報">‹ 我的簡報</button>
+    <span class="s-file"><b id="filename"></b><span id="saved" role="status"></span></span>
+    <span class="s-gap"></span>
+    <button class="s-btn" id="look">風格：<b id="look-name"></b></button>
+    <button class="s-btn" id="save" title="Ctrl+S">儲存</button>
+    <button class="s-btn" id="export" aria-haspopup="menu">匯出 ▾</button>
+    <button class="s-btn s-primary" id="play" title="F5">▶ 播放</button>
+  </header>
+
+  <div class="s-banner" id="banner" role="alert" hidden></div>
+
+  <div class="s-work" id="work">
+    <nav class="s-rail" aria-label="投影片">
+      <ol class="s-thumbs" id="thumbs"></ol>
+      <button class="s-btn s-add" id="add-slide" aria-haspopup="menu">＋ 新增一頁</button>
+    </nav>
+
+    <section class="s-edit" aria-label="Markdown">
+      <div class="s-tools" id="tools">
+        <button class="s-tool" data-wrap="**" title="粗體（Ctrl+B）"><b>B</b></button>
+        <button class="s-tool" data-wrap="*" title="斜體（Ctrl+I）"><i>I</i></button>
+        <button class="s-tool" data-wrap="==" title="螢光筆"><mark>標記</mark></button>
+        <button class="s-tool" data-wrap="`" title="行內程式碼"><code>碼</code></button>
+        <button class="s-tool" id="color" aria-haspopup="menu" title="文字顏色">顏色 ▾</button>
+        <i class="s-line"></i>
+        <button class="s-tool" id="pick-image" title="也可以直接貼上截圖，或把圖片拖進來">圖片</button>
+        <button class="s-tool" id="insert" aria-haspopup="menu">插入 ▾</button>
+        <input type="file" id="image-file" accept="image/*" multiple hidden>
+      </div>
+      <div class="s-editor" id="editor"></div>
+    </section>
+
+    <div class="s-split" id="split" role="separator" aria-orientation="vertical" aria-label="調整預覽寬度" tabindex="0"></div>
+
+    <section class="s-view" aria-label="預覽">
+      <div class="s-stage" id="stage"></div>
+      <div class="s-viewbar">
+        <button class="s-tool" id="prev" title="上一頁">‹</button>
+        <span id="where"></span>
+        <button class="s-tool" id="next" title="下一頁">›</button>
+        <span class="s-gap"></span>
+        <label class="s-field">版面 <select id="layout">
+          <option value="">自動</option><option value="cover">封面</option><option value="section">章節</option>
+          <option value="center">置中</option><option value="quote">引言</option>
+          <option value="image-left">圖片在左</option><option value="image-right">圖片在右</option>
+        </select></label>
+      </div>
+      <div class="s-under">
+        <ul class="s-problems" id="problems"></ul>
+        <div class="s-notes"><b>講稿</b><button class="s-link" id="edit-note"></button><p id="note"></p></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<dialog class="s-dialog s-wide" id="look-dialog">
+  <header class="s-dialogtop">
+    <h2 class="s-h2">選一個風格</h2>
+    <div class="s-seg" id="look-page">
+      <button data-page="current" aria-pressed="true">看這一頁</button><button data-page="first" aria-pressed="false">看封面</button>
+    </div>
+    <span class="s-gap"></span>
+    <button class="s-btn s-quiet" data-close>關閉</button>
+  </header>
+  <div class="s-gallery" id="gallery"></div>
+  <footer class="s-settings" id="settings">
+    <label class="s-field"><input type="checkbox" id="accent-on"> 自訂主色 <input type="color" id="accent" aria-label="主色"></label>
+    <label class="s-field">換頁動畫 <select id="transition"><option value="fade">淡入</option><option value="slide">滑動</option><option value="none">不要動畫</option></select></label>
+    <label class="s-field">頁尾文字 <input type="text" id="footer" placeholder="簡報標題"></label>
+    <label class="s-field"><input type="checkbox" id="page"> 顯示頁碼</label>
+  </footer>
+</dialog>
+
+<dialog class="s-dialog" id="new-dialog">
+  <form method="dialog" id="new-form">
+    <h2 class="s-h2">新增簡報</h2>
+    <label class="s-name">名稱<input type="text" id="new-name" autocomplete="off" required></label>
+    <p class="s-error" id="new-error" role="alert"></p>
+    <div class="s-gallery s-small" id="new-gallery"></div>
+    <div class="s-row s-end"><button type="button" class="s-btn" data-close>取消</button><button class="s-btn s-primary">建立</button></div>
+  </form>
+</dialog>
+
+<div class="s-menu" id="menu" role="menu" hidden></div>
+<div class="s-drop" id="drop" hidden>放開就會存進 images 資料夾，並插入到游標的位置</div>
+<div class="s-toast" id="toast" role="status" hidden></div>
+
+<script src="fit.js"></script>
+<script src="editor.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>

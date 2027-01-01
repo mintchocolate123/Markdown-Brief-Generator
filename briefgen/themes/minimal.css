@@ -1,0 +1,19 @@
+/* 留白 | light | 白底、細線、大量留白，適合正式報告 | 3 */
+[data-theme="minimal"] {
+  --bg: #fff; --fg: #17191d; --muted: #6a707a; --accent: #1f5eff; --surface: #f6f7f8; --line: #e1e4e8; --radius: 4px;
+  --pad: 60px 104px 34px;
+  .title { font-size: 42px; font-weight: 600; letter-spacing: -.005em; }
+  .subtitle { font-size: 22px; }
+  .head { margin-bottom: 34px; }
+  h3 { color: var(--fg); font-size: 27px; }
+  th { border-bottom-width: 1.5px; border-color: var(--fg); }
+  .foot { border-top: 1px solid var(--line); }
+  blockquote { border-left-width: 2px; }
+  .callout { background: none; box-shadow: none; border-top: 1.5px solid var(--tone); border-bottom: 1.5px solid var(--tone); border-radius: 0; padding-inline: 4px; }
+  .layout-cover { grid-template-rows: 1fr auto auto 40px;
+    .title { font-size: 92px; font-weight: 700; letter-spacing: -.02em; }
+    .head { padding-top: 26px; border-top: 2px solid var(--fg); }
+  }
+  .layout-section { .title { font-size: 76px; } .foot { border: 0; } }
+  .tree > ul > li > .node { background: var(--fg); color: #fff; }
+}

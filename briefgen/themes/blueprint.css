@@ -1,0 +1,20 @@
+/* 工程藍圖 | dark | 曬圖藍、方格與圖框，適合技術與架構說明 | 9 */
+[data-theme="blueprint"] {
+  --bg: #164a8c; --fg: #f2f7ff; --muted: #b9d2f2; --accent: #ffdf6b; --on-accent: #123c73;
+  --surface: rgba(255, 255, 255, .08); --line: rgba(226, 239, 255, .5); --radius: 0px; --chart-ring: #164a8c;
+  --title-font: Bahnschrift, "DIN Alternate", "Noto Sans TC", "Microsoft JhengHei", sans-serif; --pad: 56px 76px 0; --code-bg: #0e356a;
+  .slide { background: linear-gradient(rgba(255, 255, 255, .13) 1px, transparent 1px) 0 -1px / 120px 120px, linear-gradient(90deg, rgba(255, 255, 255, .13) 1px, transparent 1px) -1px 0 / 120px 120px, linear-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px) 0 -1px / 24px 24px, linear-gradient(90deg, rgba(255, 255, 255, .055) 1px, transparent 1px) -1px 0 / 24px 24px, var(--bg); }
+  .deco { inset: 22px; border: 2px solid var(--line); }
+  .title { font-weight: 600; font-size: 46px; }
+  .head { padding-bottom: 14px; border-bottom: 2px solid var(--line); }
+  .foot { align-self: end; justify-self: end; gap: 0; margin: 12px -54px 22px 0; padding: 0; border: 2px solid var(--line); font: 15px/1.4 var(--mono); background: var(--bg); color: var(--fg); max-width: 760px; }
+  .foot span { padding: 8px 18px; } .foot span + span { border-left: 2px solid var(--line); } .foot .page::before { content: "圖 "; } .foot .page:empty { display: none; }
+  :is(.cards, .flow) .item, .node, .callout { background: var(--bg); box-shadow: inset 0 0 0 2px var(--line); }
+  .callout { box-shadow: inset 0 0 0 2px var(--tone); }
+  .tree { --tree-line: var(--line); }
+  .layout-cover, .layout-section {
+    .title { font-size: 92px; } .head { border: 0; }
+    .deco::before { content: ""; position: absolute; right: 70px; top: 60px; width: 300px; height: 300px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300' fill='none' stroke='%23e2efff' stroke-width='2'%3E%3Ccircle cx='150' cy='150' r='96'/%3E%3Ccircle cx='150' cy='150' r='44'/%3E%3Cpath stroke-dasharray='18 6 4 6' d='M150 10v280M10 150h280'/%3E%3Cpath d='M150 150l68-68M54 262h192M54 250v24M246 250v24'/%3E%3C/svg%3E"); opacity: .75; }
+  }
+  .layout-section .title { font-size: 76px; }
+}

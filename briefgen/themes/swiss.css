@@ -1,0 +1,30 @@
+/* 瑞士 | light | 標題在左、內容在右，紅黑白的國際主義排版 | 4 */
+[data-theme="swiss"] {
+  --bg: #fff; --fg: #111; --muted: #5b5b5b; --accent: #d9101e; --surface: #f2f2f2; --line: #cfcfcf; --radius: 0px;
+  --title-font: "Noto Sans TC Black", "Noto Sans TC", "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+  --pad: 48px 60px 28px 48px;
+  .slide:not(.layout-cover, .layout-section, .layout-image-left, .layout-image-right, .no-head) {
+    grid-template: minmax(0, 1fr) auto / 300px minmax(0, 1fr); column-gap: 52px;
+    .head { grid-row: 1; margin: 0; padding-top: 26px; border-top: 12px solid var(--accent); }
+    .title { font-size: 42px; line-height: 1.18; text-wrap: wrap; }
+    .subtitle { margin-top: 14px; font-size: 21px; }
+    .body { grid-area: 1 / 2; padding-top: 0; border-top: 2px solid var(--fg); }
+    .fit { padding-top: 22px; }
+    .foot { grid-area: 2 / 1 / 3 / 3; }
+  }
+  .title { font-weight: 900; }
+  h3 { color: var(--fg); font-weight: 900; }
+  .foot .page { font-weight: 900; color: var(--accent); }
+  :is(.layout-cover, .layout-section) { --bg: #d9101e; --fg: #fff; --muted: #fff; --accent: #fff; --on-accent: #d9101e;
+    grid-template-rows: 1fr auto auto 20px;
+    .title { font-size: 112px; line-height: 1.06; letter-spacing: -.02em; }
+    .deco { background: linear-gradient(#111, #111) 48px 48px / 250px 26px no-repeat; }
+  }
+  .layout-section { --bg: #111; grid-template-rows: 1fr auto auto 1fr;
+    .title { font-size: 84px; }
+    .deco { background: linear-gradient(#d9101e, #d9101e) 48px 48px / 250px 26px no-repeat; }
+  }
+  .callout { background: none; box-shadow: none; border-top: 5px solid var(--tone); padding: 14px 0; }
+  th { border-bottom: 3px solid var(--fg); }
+  .timeline .item::after { border-radius: 0; }
+}

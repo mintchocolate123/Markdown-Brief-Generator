@@ -1,0 +1,19 @@
+/* 終端機 | dark | 琥珀色螢幕與游標，寫程式的味道 | 10 */
+[data-theme="terminal"] {
+  --bg: #1a1309; --fg: #ffdda6; --muted: #c99d5e; --accent: #ffb52e; --on-accent: #1a1309;
+  --surface: #2a1f10; --line: #6b4f24; --radius: 0px; --font: var(--mono); --title-font: var(--mono); --code-bg: #120d05; --code-line: #6b4f24;
+  --pad: 72px 64px 24px;
+  .slide { font-size: 23px; background: radial-gradient(ellipse at center, #241a0d 30%, #150f07); }
+  .deco { z-index: 3; background: repeating-linear-gradient(rgba(0, 0, 0, .16) 0 1px, transparent 1px 4px), linear-gradient(#3a2b15, #3a2b15) 0 0 / 100% 40px no-repeat; }
+  .deco::before { content: "briefgen@stage: ~"; position: absolute; top: 9px; left: 24px; font: 16px/22px var(--mono); color: #e9c385; }
+  .has-bg .deco { display: block; }
+  .title { font-size: 42px; color: var(--accent); }
+  .title::before { content: "$ "; color: var(--muted); }
+  .title::after { content: ""; display: inline-block; width: .55em; height: .95em; margin-left: .2em; background: var(--accent); vertical-align: -.12em; }
+  .subtitle { font-size: 21px; } .subtitle::before { content: "# "; }
+  h3 { font-size: 26px; } h3::before { content: "## "; color: var(--muted); }
+  ul > li:not(:has(> .task)) { list-style: "> "; } .tree li { list-style: none !important; }
+  .callout { background: none; border: 2px dashed var(--tone); box-shadow: none; }
+  .callout-label::before { content: "["; } .callout-label::after { content: "]"; }
+  .layout-cover .title { font-size: 76px; } .layout-section .title { font-size: 62px; }
+}

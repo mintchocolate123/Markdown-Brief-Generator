@@ -5,24 +5,26 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "briefgen"
 dynamic = ["version"]
-description = "Markdown 轉 HTML 簡報生成器"
+description = "用 Markdown 寫簡報，輸出單一 HTML 檔"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { file = "LICENSE" }
-dependencies = ["jinja2>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest", "playwright"]
 
 [project.scripts]
 briefgen = "briefgen.cli:main"
 
+[tool.setuptools]
+packages = ["briefgen"]
+
 [tool.setuptools.dynamic]
 version = { attr = "briefgen.__version__" }
 
-[tool.setuptools.packages.find]
-where = ["src"]
-
 [tool.setuptools.package-data]
-briefgen = ["templates/*.html"]
+briefgen = ["web/*", "themes/*.css"]
 
 [tool.pytest.ini_options]
-pythonpath = ["src", "tools"]
+pythonpath = ["."]
 testpaths = ["tests"]

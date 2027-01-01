@@ -1,5 +1,0 @@
-pytest>=8
-pytest-github-actions-annotate-failures
-playwright
-pypdfium2
-pillow

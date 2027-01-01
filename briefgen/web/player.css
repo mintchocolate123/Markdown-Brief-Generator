@@ -1,0 +1,72 @@
+/* 播放器介面 */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; }
+body { font: 15px/1.5 "Noto Sans TC", "Microsoft JhengHei UI", "Microsoft JhengHei", sans-serif; }
+[hidden] { display: none !important; }
+#deck { position: fixed; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
+#deck > .slide { position: absolute; inset: 0; display: none; }
+#deck > .slide.active { display: grid; }
+@media (prefers-reduced-motion: no-preference) {
+  #deck[data-transition="fade"] > .active { animation: fade .35s ease-out; }
+  #deck[data-transition="slide"] > .active { animation: slide-in .38s cubic-bezier(.2, .7, .2, 1); }
+  #deck[data-transition="slide"][data-back] > .active { animation-name: slide-back; }
+}
+@keyframes fade { from { opacity: 0; } }
+@keyframes slide-in { from { transform: translateX(90px); opacity: 0; } }
+@keyframes slide-back { from { transform: translateX(-90px); opacity: 0; } }
+.bar { position: fixed; left: 0; bottom: 0; height: 3px; background: #fff; mix-blend-mode: difference; opacity: .65; transition: width .25s; }
+.controls { position: fixed; left: 50%; bottom: 16px; display: flex; align-items: center; gap: 2px; padding: 5px 8px; border-radius: 12px; background: #1d2026; color: #eef0f4; box-shadow: 0 6px 24px rgba(0, 0, 0, .4); transform: translateX(-50%); opacity: 0; pointer-events: none; transition: opacity .2s; white-space: nowrap; }
+.controls.on, .controls:focus-within { opacity: 1; pointer-events: auto; }
+.controls button, .panel button { min-width: 34px; height: 34px; padding: 0 10px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.controls button:hover, .controls button[aria-pressed="true"] { background: #3a404b; }
+.controls button:focus-visible, .panel button:focus-visible { outline: 2px solid #8ab4ff; outline-offset: -2px; }
+.controls [data-do="prev"], .controls [data-do="next"] { font-size: 24px; line-height: 1; }
+.controls i { width: 1px; height: 20px; margin: 0 6px; background: #4a505c; }
+#count { min-width: 62px; text-align: center; font-variant-numeric: tabular-nums; }
+.panel { position: fixed; left: 50%; bottom: 74px; max-width: min(720px, 92vw); max-height: 70vh; overflow: auto; padding: 18px 22px; border-radius: 14px; background: #1d2026; color: #eef0f4; box-shadow: 0 10px 40px rgba(0, 0, 0, .5); transform: translateX(-50%); }
+.panel h2 { margin: 0 0 10px; font-size: 16px; }
+.panel dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 0; } .panel dt { font-family: Consolas, monospace; color: #ffd27a; } .panel dd { margin: 0; }
+.panel .themes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.panel .themes button { height: 40px; background: #2c313a; } .panel .themes button[aria-pressed="true"] { background: #4a78d8; }
+.laser { position: fixed; z-index: 9; width: 18px; height: 18px; margin: -9px; border-radius: 50%; background: #ff2b2b; box-shadow: 0 0 14px 5px rgba(255, 43, 43, .6); pointer-events: none; }
+.lasering, .lasering * { cursor: none !important; }
+.black { position: fixed; inset: 0; z-index: 20; background: #000; }
+.ink { position: absolute; inset: 0; z-index: 5; width: 1280px; height: 720px; pointer-events: none; }
+.drawing .active .ink { pointer-events: auto; cursor: crosshair; touch-action: none; }
+.zoombox { position: fixed; inset: 0; z-index: 15; overflow: hidden; background: rgba(8, 9, 12, .96); cursor: grab; touch-action: none; }
+.zoombox > * { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none !important; max-height: none !important; }
+.zoombox::after { content: "滾輪縮放、拖曳移動，按 Esc 或點兩下關閉"; position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 5px 14px; border-radius: 8px; background: #1d2026; color: #cfd4dd; }
+
+/* 總覽 */
+.overviewing { overflow: auto; }
+.overviewing #deck { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; width: auto; height: auto; padding: 32px; transform: none !important; }
+.overviewing #deck > .slide { position: relative; display: grid; transform: scale(var(--thumb)); transform-origin: 0 0; margin: 0 calc(1280px * (var(--thumb) - 1)) calc(720px * (var(--thumb) - 1)) 0; animation: none; cursor: pointer; border-radius: 24px; outline: 5px solid transparent; outline-offset: 8px; justify-self: start; }
+.overviewing #deck > .slide * { pointer-events: none; }
+.overviewing #deck > .slide:hover { outline-color: #7f8796; } .overviewing #deck > .slide.active { outline-color: #6ea1ff; }
+.overviewing .step { opacity: 1 !important; visibility: visible !important; }
+
+/* 講者模式 */
+.presenting, .presenting body { background: #14161a; color: #e9ecf1; }
+.presenting .desk { position: fixed; inset: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1.75fr) minmax(0, 1fr); gap: 18px 22px; padding: 18px; }
+.presenting #now { aspect-ratio: 16 / 9; width: min(100%, calc((100vh - 260px) * 16 / 9)); }
+.presenting .view { position: relative; overflow: hidden; }
+.presenting .view > :is(#deck, .deck) { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
+.presenting .aside { display: grid; align-content: start; gap: 10px; }
+.presenting .label { color: #9aa3b2; }
+.presenting .next { aspect-ratio: 16 / 9; }
+.presenting .notes { grid-column: 1 / 3; overflow: auto; font-size: 24px; line-height: 1.7; white-space: pre-wrap; }
+.presenting .notes:empty::before { content: "這一頁沒有講稿。在 .md 裡寫 <!-- note: 講稿內容 --> 就會出現在這裡。"; color: #7c8594; font-size: 16px; }
+.presenting .status { grid-column: 1 / 3; display: flex; align-items: center; gap: 24px; font-size: 26px; font-variant-numeric: tabular-nums; }
+.presenting .status button { padding: 8px 20px; border: 0; border-radius: 10px; background: #2c313a; color: inherit; font: inherit; font-size: 17px; cursor: pointer; }
+.presenting .status button:hover { background: #3a404b; }
+.presenting .status .gap { flex: 1; }
+.presenting .step:not(.shown) { opacity: .28; visibility: visible; }
+
+/* 列印與 PDF：每張一頁 */
+@page { size: 1280px 720px; margin: 0; }
+.printing, .printing body { height: auto; overflow: visible; background: none; }
+.printing * { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; }
+.printing #deck { position: static; height: auto; transform: none !important; }
+.printing #deck > .slide { position: relative; display: grid; break-after: page; break-inside: avoid; }
+.printing #deck > .slide:last-child { break-after: auto; }
+.printing .step { opacity: 1 !important; visibility: visible !important; }
+.printing :is(.controls, .bar, .panel, .laser, .black, .copy, .zoombox) { display: none !important; }

@@ -1,0 +1,16 @@
+/* 筆記本 | light | 橫線紙、紅邊線與便利貼，像手寫的課堂筆記 | 8 */
+[data-theme="notebook"] {
+  --bg: #fdfdf9; --fg: #24304a; --muted: #5f6b85; --accent: #2447a8; --surface: #eef3fb; --line: #b9c8e2; --radius: 6px;
+  --title-font: var(--kai); --pad: 46px 70px 26px 142px; --code-bg: #f1f4fa; --mark: rgba(255, 226, 64, .8);
+  .slide { background: repeating-linear-gradient(transparent 0 39px, #d3e0f1 39px 40px) 0 62px, var(--bg); }
+  .deco { background: linear-gradient(#e58a93, #e58a93) 108px 0 / 2px 100% no-repeat, radial-gradient(circle at 50% 50%, #c6ccd6 0 13px, rgba(198, 204, 214, 0) 14px) 32px 30px / 44px 220px repeat-y; }
+  .title { font-size: 54px; color: var(--accent); }
+  h3 { font-size: 32px; color: #b3303c; }
+  .foot { color: var(--muted); }
+  table, .tree, .chart { background: var(--bg); }
+  .callout { grid-template-columns: 1fr; gap: 2px; padding: 16px 26px 20px; background: #fff0a3; box-shadow: 0 6px 14px rgba(60, 60, 20, .2); border-radius: 2px; transform: rotate(-.5deg); --tone: #7a5300; }
+  .callout.tip, .callout.task { background: #d9f2c4; --tone: #2c6a1e; } .callout.warn { background: #ffdcb0; --tone: #8f4300; } .callout.danger { background: #ffd1d1; --tone: #a3212a; }
+  .layout-cover .title { font-size: 100px; } .layout-section .title { font-size: 80px; }
+  .layout-cover .subtitle, .layout-section .subtitle { color: #b3303c; }
+  .layout-image-left { padding-left: 660px; .deco { display: none; } }
+}

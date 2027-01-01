@@ -1,0 +1,16 @@
+/* 舞台 | dark | 聚光燈下的大字，適合演講 | 5 */
+[data-theme="stage"] {
+  --bg: #0b0b0d; --fg: #f5f3ef; --muted: #a8a49c; --accent: #ffc98a; --on-accent: #1a1206;
+  --surface: #1d1c1f; --line: #3a383c; --radius: 16px; --pad: 50px 96px 28px; --chart-ring: #141316;
+  .slide { background: radial-gradient(ellipse 900px 620px at 50% -12%, #3b3229, #17151a 62%, #0b0b0d); font-size: 27px; }
+  .head { text-align: center; margin-bottom: 32px; }
+  .title { font-size: 54px; }
+  .layout-cover, .layout-section { text-align: center;
+    .title { font-size: 104px; letter-spacing: -.02em; }
+    &.slide { background: radial-gradient(ellipse 620px 250px at 50% 88%, #6b583d, rgba(107, 88, 61, 0) 72%), #0b0b0d; }
+    .deco { background: linear-gradient(#4a3e2e, #1c1813 88%); clip-path: polygon(47% 0, 53% 0, 76% 90%, 24% 90%); opacity: .75; }
+  }
+  .layout-section .title { font-size: 84px; }
+  .layout-section .foot { text-align: left; }
+  .callout { background: var(--surface); box-shadow: none; }
+}

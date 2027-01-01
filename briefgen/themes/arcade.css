@@ -1,0 +1,23 @@
+/* 遊戲機 | dark | 像素邊框與對話框，進度是一條血條 | 11 */
+[data-theme="arcade"] {
+  --bg: #241a4a; --fg: #f7f7ff; --muted: #c3bde8; --accent: #ffd83d; --on-accent: #241a4a;
+  --surface: #2e3aa0; --line: #7f8be8; --radius: 0px; --pad: 34px 54px 84px; --code-bg: #10154a; --code-line: #6672d8; --chart-ring: #1b2270;
+  --stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='260' fill='%23fff'%3E%3Cpath d='M40 30h6v6h-6zM210 70h4v4h-4zM330 24h6v6h-6zM120 130h4v4h-4zM380 160h4v4h-4zM260 190h6v6h-6zM66 214h4v4h-4z' opacity='.55'/%3E%3Cpath fill='%23ffd83d' d='M170 22h4v4h-4zM300 110h4v4h-4zM20 150h4v4h-4z'/%3E%3C/svg%3E");
+  .slide { background: conic-gradient(from 90deg at 4px 4px, #8a4b2c 90deg, #5f2f1b 0) 0 100% / 48px 26px repeat-x, linear-gradient(#57b04a, #57b04a) 0 calc(100% - 26px) / 100% 14px no-repeat, linear-gradient(#3c8034, #3c8034) 0 calc(100% - 20px) / 100% 6px no-repeat, var(--stars), linear-gradient(#1b1440, #4a2f7a); }
+  .title { font-weight: 900; font-size: 44px; color: var(--accent); text-shadow: 4px 4px 0 #0b0724; }
+  .head { margin-bottom: 20px; }
+  .slide:not(.layout-cover, .layout-section) .body { padding: 24px 30px; background: #1b2270; border: 4px solid #fff; box-shadow: 0 0 0 4px #0b0724, inset 0 0 0 4px #0b0724; margin: 4px; }
+  .foot { position: absolute; left: 54px; right: 54px; bottom: 46px; align-items: center; padding: 0; font-weight: 700; color: #fff; }
+  .foot .page { display: flex; align-items: center; gap: 12px; } .foot .page:empty { display: none; }
+  .foot .page::before { content: ""; width: 220px; height: 16px; border: 3px solid #fff; background: linear-gradient(90deg, #ff4f5e calc(var(--p) * 100%), #3a1030 0); box-shadow: 0 0 0 3px #0b0724; }
+  :is(.cards, .flow) .item, .node { box-shadow: inset 0 0 0 3px var(--line); }
+  .callout { background: #0b0724; box-shadow: inset 0 0 0 3px var(--tone); }
+  .callout-label::before { content: "▶ "; }
+  .timeline .item::after { border-radius: 0; }
+  .layout-cover, .layout-section { text-align: center; text-shadow: 3px 3px 0 #0b0724;
+    .title { font-size: 96px; text-shadow: 7px 7px 0 #0b0724; }
+    .foot { text-align: left; }
+  }
+  .layout-section .title { font-size: 76px; }
+  .layout-cover.no-body .fit::after { content: "▶ 按任意鍵開始"; font-weight: 700; color: #fff; }
+}

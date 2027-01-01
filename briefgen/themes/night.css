@@ -1,0 +1,19 @@
+/* 夜航 | dark | 深藍底、珊瑚紅標題帶，延續舊版的樣子 | 1 */
+[data-theme="night"] {
+  --bg: #151d38; --fg: #eef1fa; --muted: #a9b4d0; --accent: #ffcb5c; --on-accent: #1a1f35;
+  --surface: #212c50; --line: #3a4874; --coral: #e2475f; --radius: 12px;
+  .slide { background: linear-gradient(160deg, #151d38 55%, #1c2b57); }
+  .head { margin: -52px -76px 28px; padding: 28px 76px 22px; background: var(--coral); }
+  .title { font-size: 46px; color: #fff; }
+  .subtitle { color: #ffe9ec; }
+  :is(.layout-cover, .layout-section) {
+    .head { margin: 0 0 22px; padding: 0; background: none; }
+    .title { color: #fff; }
+    .subtitle { color: var(--accent); }
+    .deco::before { content: ""; position: absolute; left: 740px; top: 260px; width: 600px; height: 600px; border-radius: 50%; background: var(--coral); }
+    .deco::after { content: ""; position: absolute; inset: 560px 0 0; background: #111830; border-top: 3px solid var(--accent); }
+  }
+  .layout-cover .head { max-width: 860px; }
+  .layout-section .deco::before { left: 990px; top: 430px; width: 260px; height: 260px; }
+  th { background: #2a3763; }
+}

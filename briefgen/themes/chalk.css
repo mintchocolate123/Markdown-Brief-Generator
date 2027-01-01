@@ -1,0 +1,20 @@
+/* 黑板 | dark | 綠板、粉筆字與木框，最像在教室 | 7 */
+[data-theme="chalk"] {
+  --bg: #284a3e; --fg: #f3f5ec; --muted: #bed0c4; --accent: #ffe48a; --on-accent: #284a3e;
+  --surface: rgba(255, 255, 255, .07); --line: rgba(243, 245, 236, .38); --radius: 6px; --chart-ring: #284a3e;
+  --font: var(--kai); --title-font: var(--kai); --pad: 56px 82px 34px; --code-bg: #1d372e;
+  .slide { font-size: 28px; background: radial-gradient(ellipse at 24% 30%, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 46%), radial-gradient(ellipse at 78% 74%, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 42%), #284a3e; }
+  .deco { border: 16px solid #94633a; box-shadow: inset 0 0 0 2px #6d4526, inset 0 0 26px rgba(0, 0, 0, .42); z-index: 2; }
+  .has-bg .deco { display: block; }
+  .title { font-size: 54px; }
+  .head::after { content: ""; display: block; width: 400px; height: 12px; margin-top: 4px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='12' fill='none' stroke='%23ffe48a' stroke-linecap='round'%3E%3Cpath stroke-width='4' opacity='.85' d='M4 7c60-5 130 2 200-1s130-3 190 1'/%3E%3Cpath stroke-width='1.5' opacity='.6' d='M12 10c90-3 250 1 340-2'/%3E%3C/svg%3E") no-repeat; }
+  h3 { font-size: 33px; }
+  :is(.cards, .flow) .item, .node, .callout { background: none; border: 2.5px solid var(--line); box-shadow: none; border-radius: 14px 9px 16px 8px / 9px 15px 8px 14px; }
+  .callout { border-color: var(--tone); }
+  .tree { --tree-line: var(--line); }
+  .tree > ul > li > .node { border-color: var(--accent); background: none; color: var(--accent); }
+  .layout-cover, .layout-section { text-align: center; .head::after { margin-inline: auto; } }
+  .layout-cover .title { font-size: 100px; } .layout-section .title { font-size: 80px; }
+  .layout-section .foot { text-align: left; }
+  .side { inset-block: 16px; } .layout-image-right .side { right: 16px; } .layout-image-left .side { left: 16px; }
+}

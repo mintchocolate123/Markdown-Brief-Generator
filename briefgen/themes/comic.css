@@ -1,0 +1,22 @@
+/* 漫畫 | light | 黃底網點、粗黑框與硬陰影，活潑搶眼 | 12 */
+[data-theme="comic"] {
+  --bg: #ffd21f; --bg-solid: #fff; --fg: #141414; --muted: #4c4632; --accent: #d61f3c; --surface: #e3f6ff; --line: #141414; --radius: 0px;
+  --code-bg: #fff; --code-line: #141414; --pad: 34px 56px 20px; --mark: rgba(255, 210, 31, .85); --chart-ring: #fff;
+  .slide { background: radial-gradient(circle, #ffb300 0 3.2px, var(--bg) 3.6px) 0 0 / 15px 15px, var(--bg); }
+  .head { justify-self: start; max-width: 100%; margin: 0 0 22px 4px; padding: 10px 30px 12px; background: #141414; transform: rotate(-1deg); }
+  .title { font-weight: 900; font-size: 42px; color: #fff; } .subtitle { margin-top: 0; color: #ffd21f; font-size: 21px; }
+  .slide:not(.layout-cover, .layout-section) .body { margin: 0 12px 10px 0; padding: 24px 32px; background: #fff; border: 4px solid #141414; box-shadow: 10px 10px 0 #141414; }
+  .foot { padding-top: 12px; color: #141414; font-weight: 700; }
+  h3 { font-weight: 900; }
+  .callout { background: #fff; box-shadow: none; border: 4px solid #141414; background: color-mix(in srgb, var(--tone) 16%, #fff); }
+  :is(.cards, .flow) .item, .node { box-shadow: inset 0 0 0 3px #141414; }
+  .cards .item:nth-child(3n + 2), .flow .item:nth-child(3n + 2) { background: #ffe9ec; } .cards .item:nth-child(3n), .flow .item:nth-child(3n) { background: #fff6cc; }
+  :is(.layout-cover, .layout-section) { justify-items: center; text-align: center;
+    .deco { background: repeating-conic-gradient(from 0deg at 50% 50%, #ffd21f 0 7.5deg, #ffe783 7.5deg 15deg); }
+    .head { justify-self: center; padding: 30px 62px 36px; background: #fff; border: 7px solid #141414; box-shadow: 14px 14px 0 #141414; transform: rotate(-2deg); }
+    .title { font-size: 92px; color: #141414; } .subtitle { color: #d61f3c; font-weight: 700; font-size: 30px; }
+    .body { margin-top: 20px; }
+    .foot { justify-self: stretch; text-align: left; }
+  }
+  .layout-section .title { font-size: 72px; }
+}
